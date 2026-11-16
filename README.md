@@ -9,6 +9,9 @@ Plugin ini berjalan secara lokal dan ringan di dalam OBS Studio tanpa memerlukan
 ## Fitur Utama
 
 - **Koneksi TikTok LIVE Instan**: Menangkap event live secara real-time (Gift, Like, Follow, Share, Chat, Super Fan / Sub).
+- **Pelacakan Level Fan Club TikTok**: Deteksi kenaikan level fan club real-time dengan alert khusus (`fanClubUpgrade`), filter anggota dorman/non-aktif, dan pelacakan level in-memory.
+- **Integrasi Donasi Indonesia**: Integrasi live alert donasi langsung dari 7 platform kreator lokal (Saweria, Trakteer, SociaBuzz, BagiBagi, Sibagi, Tako, TipTap).
+- **OBS Live Stream Status & Discovery**: Pemantauan status live streaming OBS real-time (termasuk output `obs-multi-rtmp`) serta auto-injection parameter websocket/bridge ke panel dock browser.
 - **Stealth Background Chatbot**:
   - Mengirim balasan chat room otomatis via bot TikTok tanpa pop-up jendela yang mengganggu.
   - Perlindungan anti-spam rate limiting (1 - 5 pesan per 15 detik).
@@ -16,7 +19,7 @@ Plugin ini berjalan secara lokal dan ringan di dalam OBS Studio tanpa memerlukan
   - Scope cooldown fleksibel (per-user atau global).
 - **System Point (Loyalty Engine)**:
   - Akumulasi poin otomatis untuk penonton dari Gift, Like, Share, dan keaktifan chat.
-  - Leaderboard loyalitas penonton di OBS.
+  - Leaderboard loyalitas penonton di OBS yang cepat dan ringan.
   - Perintah chat `!score` dan transfer poin `!send <jumlah> @nickname`.
 - **Integrasi Widget Overlay**:
   - Dukungan penuh untuk Dynamic Island Alert, Live Q&A, dan widget Geseki lainnya.
@@ -33,9 +36,9 @@ Unduh versi terbaru melalui halaman resmi:
 
 Pilih file instalasi yang sesuai:
 
-* **OBS 33+**: `geseki-bridge-2.0.0-windows-installer.zip`
-* **OBS 30 - 32**: `geseki-bridge-2.0.0-windows-installer-legacy.zip`
-* **Versi Portable (Manual)**: `geseki-bridge-2.0.0-windows-x64.zip`
+* **OBS 33+**: `geseki-bridge-2.0.5-windows-installer.zip`
+* **OBS 30 - 32**: `geseki-bridge-2.0.5-windows-installer-legacy.zip`
+* **Versi Portable (Manual)**: `geseki-bridge-2.0.5-windows-x64.zip`
 
 ---
 
@@ -49,7 +52,7 @@ Pilih file instalasi yang sesuai:
 
 ### Pemasangan Manual (OBS Portable)
 1. Tutup **OBS Studio**.
-2. Ekstrak file `geseki-bridge-2.0.0-windows-x64.zip`.
+2. Ekstrak file `geseki-bridge-2.0.5-windows-x64.zip`.
 3. Salin folder sesuai versi OBS kamu ke folder direktori OBS Studio:
    - **OBS 30 - 32**: Salin isi folder `OBS 30-32` langsung ke folder instalasi OBS.
    - **OBS 33+**: Salin folder `geseki-bridge` ke `<OBS_DIR>/plugins/`.
