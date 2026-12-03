@@ -153,12 +153,12 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 
 ## Download and Installation
 
-Download the latest release (**v2.2.0**) from the official **[GitHub Releases](https://github.com/sekisungkarak/geseki-bridge-plugin/releases)** page.
+Download the latest release from the official **[GitHub Releases](https://github.com/sekisungkarak/geseki-bridge-plugin/releases)** page.
 
 ### Windows (64-bit)
-- **OBS 33+ Installer (Recommended):** `geseki-bridge-2.2.0-windows-installer.zip`
-- **OBS 30 to 32 Legacy Installer:** `geseki-bridge-2.2.0-windows-installer-legacy.zip`
-- **Portable / Manual Zip:** `geseki-bridge-2.2.0-windows-x64.zip`
+- **OBS 33+ Installer (Recommended):** `geseki-bridge-<version>-windows-installer.zip`
+- **OBS 30 to 32 Legacy Installer:** `geseki-bridge-<version>-windows-installer-legacy.zip`
+- **Portable / Manual Zip:** `geseki-bridge-<version>-windows-x64.zip`
 
 **Using the installer:**
 1. Close **OBS Studio**.
@@ -167,24 +167,24 @@ Download the latest release (**v2.2.0**) from the official **[GitHub Releases](h
 4. Reopen **OBS Studio**. A **Geseki Bridge** menu will appear in the top menu bar.
 
 **Manual install (Portable OBS):**
-1. Close **OBS Studio** and extract `geseki-bridge-2.2.0-windows-x64.zip`.
+1. Close **OBS Studio** and extract `geseki-bridge-<version>-windows-x64.zip`.
 2. Copy the folder matching your OBS version:
    - **OBS 33+:** Copy `OBS 33/geseki-bridge` into `<OBS_DIR>/plugins/` (or `C:\ProgramData\obs-studio\plugins\` for installed OBS).
    - **OBS 30 to 32:** Copy the contents of `OBS 30-32/` directly into your OBS installation folder.
 3. Reopen **OBS Studio**.
 
 ### Linux (`x86_64` and OBS Flatpak)
-- **OBS 33+ (`.deb`):** `geseki-bridge-2.2.0-x86_64-linux-gnu.deb`
-- **OBS 30 to 32 Legacy (`.deb`):** `geseki-bridge-2.2.0-x86_64-linux-gnu-legacy.deb`
-- **Portable / Flatpak (`.tar.gz`):** `geseki-bridge-2.2.0-x86_64-linux-gnu.tar.gz`
+- **OBS 33+ (`.deb`):** `geseki-bridge-<version>-x86_64-linux-gnu.deb`
+- **OBS 30 to 32 Legacy (`.deb`):** `geseki-bridge-<version>-x86_64-linux-gnu-legacy.deb`
+- **Portable / Flatpak (`.tar.gz`):** `geseki-bridge-<version>-x86_64-linux-gnu.tar.gz`
 
 **Ubuntu / Debian:**
 ```bash
-sudo dpkg -i geseki-bridge-2.2.0-x86_64-linux-gnu.deb
+sudo dpkg -i geseki-bridge-<version>-x86_64-linux-gnu.deb
 ```
 
 **OBS Flatpak (`com.obsproject.Studio`):**
-1. Extract `geseki-bridge-2.2.0-x86_64-linux-gnu.tar.gz` and copy the `geseki-bridge` folder into `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+1. Extract `geseki-bridge-<version>-x86_64-linux-gnu.tar.gz` and copy the `geseki-bridge` folder into `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
 2. Grant MPRIS, album artwork, and background chatbot browser access once:
    ```bash
    flatpak override --user --talk-name=org.freedesktop.Flatpak --talk-name=org.mpris.MediaPlayer2.* --filesystem=/tmp com.obsproject.Studio
