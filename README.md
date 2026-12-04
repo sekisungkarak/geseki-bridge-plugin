@@ -1,6 +1,6 @@
 # Geseki Bridge Plugin for OBS Studio
 
-The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget docks, and a full OBS WebSocket v5 Vendor API. All in one lightweight plugin.
+The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget docks, Geseki OBS Theme live sync and built-in installer, and a full OBS WebSocket v5 Vendor API. All in one lightweight plugin.
 
 Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and runs completely locally inside OBS Studio with no external bridge server to configure.
 
@@ -11,13 +11,14 @@ Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and run
 1. [The Geseki Bridge Menu](#the-geseki-bridge-menu)
 2. [TikTok Connection](#tiktok-connection)
 3. [Geseki Bridge Settings](#geseki-bridge-settings)
-4. [Geseki Widget Docks](#geseki-widget-docks)
-5. [Now Playing (SMTC and MPRIS)](#now-playing-smtc-and-mpris)
-6. [Backup and Restore](#backup-and-restore)
-7. [WebSocket API](#websocket-api)
-8. [Help, Updates, and Pro License](#help-updates-and-pro-license)
-9. [Download and Installation](#download-and-installation)
-10. [Support](#support)
+4. [Geseki OBS Theme](#geseki-obs-theme)
+5. [Geseki Widget Docks](#geseki-widget-docks)
+6. [Now Playing (SMTC and MPRIS)](#now-playing-smtc-and-mpris)
+7. [Backup and Restore](#backup-and-restore)
+8. [WebSocket API](#websocket-api)
+9. [Help, Updates, and Pro License](#help-updates-and-pro-license)
+10. [Download and Installation](#download-and-installation)
+11. [Support](#support)
 
 ---
 
@@ -27,8 +28,10 @@ Geseki Bridge adds its own top-level menu in the OBS Studio menu bar. Every wind
 
 - **TikTok Connection.** Connect OBS directly to a TikTok LIVE room and configure the local bridge port.
 - **Settings.** Opens the unified settings window with a left sidebar covering Backup, Chatbot, Donation Integration, and System Point.
+- **Geseki OBS Theme.** Opens the Geseki OBS Theme showcase and built-in ZIP installer dialog.
 - **Help submenu:**
   - **Features:** Overview of every Free and Pro feature included in the plugin, your active local bridge endpoint, and quick-launch buttons.
+  - **WebSocket API:** Interactive reference for all 19 vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
   - **Check for Updates:** Checks GitHub Releases for newer plugin builds and shows release notes with a direct download link. Also runs automatically at OBS startup.
   - **About Me:** Creator profile, installed version, GitHub Releases link, official links, and project support links.
 
@@ -82,6 +85,27 @@ Built-in viewer loyalty and leveling engine running locally inside OBS.
 
 ---
 
+## Geseki OBS Theme
+
+Geseki Bridge includes a dedicated **Geseki OBS Theme** showcase, built-in ZIP installer, and real-time theme synchronization across OBS and your overlays.
+
+### Showcase and Built-in ZIP Installer
+Open **Geseki Bridge > Geseki OBS Theme** from the OBS menu bar to preview and install the theme without any external extraction tool:
+
+- **Three curated variants.** Preview **Obsidian** (Warm Obsidian and Brushed Gold), **Midnight** (Deep Indigo and Rose Pink), and **Slate** (Dark Charcoal and Electric Blue) side by side.
+- **Drag-and-drop ZIP install.** Select your downloaded theme `.zip` via the file picker or drop it directly onto the dialog window.
+- **Automatic OBS themes detection.** Automatically finds your OBS `themes/` directory on Windows (Standard and Portable) and Linux (Native and OBS Flatpak), auto-selects the theme on restart, and includes one-click uninstall.
+- **Official links.** Direct shortcuts to get **Geseki OBS Theme** on [**Lynk.id**](https://lynk.id/rizkiasnawi/mmjzlreexgk2) or [**Patreon**](https://www.patreon.com/c/sekisungkarak).
+
+### Live Theme Synchronization
+When a **Geseki OBS Theme** variant is active in OBS Studio, Geseki Bridge automatically syncs its palette and accent colors in real time across:
+
+- Every Geseki Bridge dialog and native window titlebar on Windows (DWM).
+- Embedded CEF widget dock borders, `obs-multi-rtmp` dock borders, and tabified dock corners.
+- The local `/sessions` page, the `GET /theme` HTTP endpoint, and WebSocket `theme` events so connected Sekisungkarak widgets match your OBS theme automatically.
+
+---
+
 ## Geseki Widget Docks
 
 A single built-in OBS dock (**Geseki Widget Docks**) to open, switch, and configure Sekisungkarak overlay widgets directly inside OBS Studio.
@@ -115,7 +139,9 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 
 ## WebSocket API
 
-17 vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
+19 vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
+
+An interactive command reference with copy-ready snippets for **OBS Raw JSON** (`CallVendorRequest`), **Streamer.bot C#** (`CPH.ObsSendRaw`), and **SAMMI** is available inside OBS under **Geseki Bridge > Help > WebSocket API**.
 
 ### Dialogs
 - `OpenTikTokConnection`. Opens or raises the TikTok Connection window.
@@ -128,7 +154,9 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 - `OpenProLicense`. Opens or raises the Geseki Bridge Pro License dialog.
 - `CheckForUpdates`. Opens the Check for Updates window and runs an immediate check.
 - `OpenFeatures`. Opens the Features overview window.
+- `OpenWebSocketApi`. Opens or raises the interactive WebSocket API reference window.
 - `OpenAbout`. Opens the About Me window.
+- `OpenObsTheme`. Opens or raises the Geseki OBS Theme showcase and ZIP installer window.
 
 ### Controls
 - `ConnectTikTok`. Connects to TikTok LIVE using saved settings, or overrides them with optional `username`, `apiKey`, and `direct` (boolean) fields.
@@ -145,6 +173,7 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 ## Help, Updates, and Pro License
 
 - **Features.** Quick reference of Free and Pro capabilities, live local WebSocket endpoint, and shortcuts to TikTok Connection and Settings.
+- **WebSocket API.** Interactive command reference with copyable snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
 - **Check for Updates.** Runs silently on startup when a new release is available, or manually from `Geseki Bridge > Help > Check for Updates`.
 - **About Me.** Version details, license info, and direct links to Sekisungkarak socials and support platforms.
 - **Geseki Bridge Pro License.** Lifetime per-PC license that unlocks Chatbot, Donation Integration, System Point, and Pro overlay widgets across all OBS installations on the same machine. Available via **Lynk.id** (Indonesia: QRIS, E-Wallet, Bank Transfer) or **Patreon** (International: Card, PayPal).
