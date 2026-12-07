@@ -1,6 +1,6 @@
 # Geseki Bridge Plugin for OBS Studio
 
-The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget docks, Geseki OBS Theme live sync and built-in installer, and a full OBS WebSocket v5 Vendor API. All in one lightweight plugin.
+The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget docks, Geseki OBS Theme live sync and installer, the Install Product manager with Polaroid Snapshot, isolated multi-OBS support, and a full OBS WebSocket v5 Vendor API. All in one lightweight plugin.
 
 Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and runs completely locally inside OBS Studio with no external bridge server to configure.
 
@@ -9,16 +9,17 @@ Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and run
 ## Table of Contents
 
 1. [The Geseki Bridge Menu](#the-geseki-bridge-menu)
-2. [TikTok Connection](#tiktok-connection)
+2. [TikTok Connection and Multi-OBS Bridge](#tiktok-connection-and-multi-obs-bridge)
 3. [Geseki Bridge Settings](#geseki-bridge-settings)
 4. [Geseki OBS Theme](#geseki-obs-theme)
-5. [Geseki Widget Docks](#geseki-widget-docks)
-6. [Now Playing (SMTC and MPRIS)](#now-playing-smtc-and-mpris)
-7. [Backup and Restore](#backup-and-restore)
-8. [WebSocket API](#websocket-api)
-9. [Help, Updates, and Pro License](#help-updates-and-pro-license)
-10. [Download and Installation](#download-and-installation)
-11. [Support](#support)
+5. [Install Product (Pro)](#install-product-pro)
+6. [Geseki Widget Docks](#geseki-widget-docks)
+7. [Now Playing (SMTC and MPRIS)](#now-playing-smtc-and-mpris)
+8. [Backup and Restore](#backup-and-restore)
+9. [WebSocket API](#websocket-api)
+10. [Help, Updates, and Pro License](#help-updates-and-pro-license)
+11. [Download and Installation](#download-and-installation)
+12. [Support](#support)
 
 ---
 
@@ -29,15 +30,16 @@ Geseki Bridge adds its own top-level menu in the OBS Studio menu bar. Every wind
 - **TikTok Connection.** Connect OBS directly to a TikTok LIVE room and configure the local bridge port.
 - **Settings.** Opens the unified settings window with a left sidebar covering Backup, Chatbot, Donation Integration, and System Point.
 - **Geseki OBS Theme.** Opens the Geseki OBS Theme showcase and built-in ZIP installer dialog.
+- **Install Product.** Opens the product manager with a built-in `.zip` pack installer and native OBS overlay products including Polaroid Snapshot (Pro).
 - **Help submenu:**
   - **Features:** Overview of every Free and Pro feature included in the plugin, your active local bridge endpoint, and quick-launch buttons.
-  - **WebSocket API:** Interactive reference for all 19 vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
+  - **WebSocket API:** Interactive reference for all 25 vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
   - **Check for Updates:** Checks GitHub Releases for newer plugin builds and shows release notes with a direct download link. Also runs automatically at OBS startup.
   - **About Me:** Creator profile, installed version, GitHub Releases link, official links, and project support links.
 
 ---
 
-## TikTok Connection
+## TikTok Connection and Multi-OBS Bridge
 
 Connect your TikTok LIVE room in one click with nothing extra to install.
 
@@ -46,6 +48,7 @@ Connect your TikTok LIVE room in one click with nothing extra to install.
 - **Real-time events.** Streams Chat, Gifts, Likes, Follows, Shares, Super Fan / Sub events, real-time follower counts, and Fan Club level upgrades (`fanClubUpgrade`) to connected overlays.
 - **Instant Connect / Disconnect.** Connect or switch rooms live without saving or closing the dialog, plus an optional **Connect automatically when OBS starts** toggle.
 - **Local Bridge Server.** Single loopback endpoint (`ws://127.0.0.1:47800/ws`, configurable port) serving WebSocket events, HTTP health/status routes, artwork caching, and local file exports.
+- **Multi-OBS Isolation.** Run 2 or more OBS Studio instances simultaneously with automatic port fallback, isolated per-instance TikTok sidecars, and per-instance dock port injection so separate streams never conflict.
 
 ---
 
@@ -106,12 +109,29 @@ When a **Geseki OBS Theme** variant is active in OBS Studio, Geseki Bridge autom
 
 ---
 
+## Install Product (Pro)
+
+Open **Geseki Bridge > Install Product** from the OBS menu bar to install and manage native OBS overlay products with zero manual scene wiring.
+
+### Install from ZIP
+Drag and drop any compatible Sekisungkarak product `.zip` pack (or browse to select one) to inspect package metadata, choose a camera source if needed, and install directly into your current OBS scene collection.
+
+### Polaroid Snapshot (Pro)
+A one-click native OBS Polaroid camera overlay that captures a live frame of your camera with countdown, flash, shutter SFX, and animated Polaroid card drop-in.
+
+- **Setup tab.** Checks required OBS plugins (`Move`, `Source Clone`, `Shaderfilter`), picks your camera source, opens the interactive **Camera Alignment Editor** for live framing and canvas crop, chooses **Auto / Vertical / Landscape** canvas layout, configures resting corner and hold duration, and filters **Target Scenes** with include/exclude scene picking.
+- **Customize tab.** Customizes the handwritten caption template (`{user}`, `{username}`, `{gift}`, `{amount}`), typography, Countdown (3-2-1), Camera Flash, Sound Effects, **SFX Audio Monitoring** (hear beep/shutter locally in OBS), and optional custom frame or audio assets.
+- **Triggers tab.** Configures automatic viewer triggers for TikTok Gifts, Donations, Likes, Followers, Fan Club, Subscribers, Super Fan, and System Points with AND/OR condition matching and a clean trigger queue.
+- **Discord tab.** Optionally uploads every captured Polaroid snapshot as a clean PNG directly to a Discord channel via webhook with customizable message templates.
+
+---
+
 ## Geseki Widget Docks
 
 A single built-in OBS dock (**Geseki Widget Docks**) to open, switch, and configure Sekisungkarak overlay widgets directly inside OBS Studio.
 
 - **Live widget switcher.** Switch between Dynamic Island Alert, Live Q&A, Tower Chat, Multi Goals Card, Advanced Follower Goals, and other widgets without cluttering OBS with multiple custom browser docks.
-- **Automatic bridge injection.** Passes local bridge and OBS WebSocket parameters automatically so widgets connect out of the box.
+- **Automatic bridge injection.** Passes the active instance's local bridge port and OBS WebSocket parameters automatically so widgets connect out of the box even across multiple OBS instances.
 - **Automatic Pro unlock.** Activating a Geseki Bridge Pro License automatically unlocks Pro widgets across the dock.
 
 ---
@@ -128,7 +148,7 @@ Reads your currently playing track title, artist, playback status, and album art
 
 ## Backup and Restore
 
-Keep your OBS configuration and widget settings safe without bloating backup archives with browser caches or logs.
+Keep your OBS configuration and widget settings safe without bloating backup archives with browser caches, logs, or `chatbot-profile` data.
 
 - **Automatic daily backups.** Runs automatically when OBS starts (at most once per day) and keeps the latest N snapshots.
 - **Manual snapshots.** Click **Back Up Now** anytime from Settings > Backup or trigger `BackupNow` over OBS WebSocket.
@@ -139,7 +159,7 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 
 ## WebSocket API
 
-19 vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
+25 vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
 
 An interactive command reference with copy-ready snippets for **OBS Raw JSON** (`CallVendorRequest`), **Streamer.bot C#** (`CPH.ObsSendRaw`), and **SAMMI** is available inside OBS under **Geseki Bridge > Help > WebSocket API**.
 
@@ -157,6 +177,7 @@ An interactive command reference with copy-ready snippets for **OBS Raw JSON** (
 - `OpenWebSocketApi`. Opens or raises the interactive WebSocket API reference window.
 - `OpenAbout`. Opens the About Me window.
 - `OpenObsTheme`. Opens or raises the Geseki OBS Theme showcase and ZIP installer window.
+- `OpenInstallProduct`. Opens or raises the Install Product dialog (Polaroid Snapshot and product ZIP packs).
 
 ### Controls
 - `ConnectTikTok`. Connects to TikTok LIVE using saved settings, or overrides them with optional `username`, `apiKey`, and `direct` (boolean) fields.
@@ -164,19 +185,26 @@ An interactive command reference with copy-ready snippets for **OBS Raw JSON** (
 - `SetChatbotEnabled`. Enables or disables the Chatbot globally. Requires boolean `enabled`.
 - `ToggleChatbot`. Toggles the current Chatbot enabled state and returns the new `enabled` boolean.
 
+### Products (Polaroid Snapshot Pro)
+- `TriggerPolaroid`. Triggers the Polaroid Snapshot overlay immediately with optional viewer caption placeholders (`user`, `username`, `gift`, `amount`).
+- `GetPolaroidStatus`. Returns Polaroid Snapshot installation state, auto-trigger flag, target scene, and pending queue count.
+- `SetPolaroidAutoTrigger`. Enables or disables Polaroid Snapshot live auto-trigger conditions. Requires boolean `enabled`.
+- `TogglePolaroidAutoTrigger`. Toggles Polaroid Snapshot live auto-trigger and returns the new `enabled` boolean.
+- `ResetPolaroid`. Resets the Polaroid animation queue and overlay state. Pass `resetConfig: true` to also reset settings to defaults.
+
 ### Status and Backup
-- `GetStatus`. Returns `version`, `port`, `tiktokState`, `tiktokUsername`, `chatbotEnabled`, and `proLicensed`.
+- `GetStatus`. Returns `version`, `port`, `configuredPort`, `tiktokState`, `tiktokUsername`, `sidecarRunning`, `chatbotEnabled`, `proLicensed`, `polaroidInstalled`, and `polaroidTriggerEnabled`.
 - `BackupNow`. Creates a manual backup snapshot immediately and returns `name` and `dir`.
 
 ---
 
 ## Help, Updates, and Pro License
 
-- **Features.** Quick reference of Free and Pro capabilities, live local WebSocket endpoint, and shortcuts to TikTok Connection and Settings.
+- **Features.** Quick reference of Free and Pro capabilities, live local WebSocket endpoint, and shortcuts to TikTok Connection, Install Product, and Settings.
 - **WebSocket API.** Interactive command reference with copyable snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
 - **Check for Updates.** Runs silently on startup when a new release is available, or manually from `Geseki Bridge > Help > Check for Updates`.
 - **About Me.** Version details, license info, and direct links to Sekisungkarak socials and support platforms.
-- **Geseki Bridge Pro License.** Lifetime per-PC license that unlocks Chatbot, Donation Integration, System Point, and Pro overlay widgets across all OBS installations on the same machine. Available via **Lynk.id** (Indonesia: QRIS, E-Wallet, Bank Transfer) or **Patreon** (International: Card, PayPal).
+- **Geseki Bridge Pro License.** Lifetime per-PC license that unlocks Chatbot, Donation Integration, System Point, Install Product (Polaroid Snapshot & ZIP packs), and Pro overlay widgets across all OBS installations on the same machine. Available via **Lynk.id** (Indonesia: QRIS, E-Wallet, Bank Transfer) or **Patreon** (International: Card, PayPal).
 
 ---
 
@@ -185,26 +213,24 @@ An interactive command reference with copy-ready snippets for **OBS Raw JSON** (
 Download the latest release from the official **[GitHub Releases](https://github.com/sekisungkarak/geseki-bridge-plugin/releases)** page.
 
 ### Windows (64-bit)
-- **OBS 33+ Installer (Recommended):** `geseki-bridge-<version>-windows-installer.zip`
-- **OBS 30 to 32 Legacy Installer:** `geseki-bridge-<version>-windows-installer-legacy.zip`
-- **Portable / Manual Zip:** `geseki-bridge-<version>-windows-x64.zip`
+- **Universal Windows Installer (Recommended, OBS 31 to 33+):** `geseki-bridge-<version>-windows-x64-Installer.exe`
+- **Manual ZIP (OBS 33+):** `geseki-bridge-<version>-windows-x64-obs33.zip`
+- **Manual ZIP (OBS 31 to 32):** `geseki-bridge-<version>-windows-x64-obs31-32.zip`
 
-**Using the installer:**
+**Using the Universal Installer:**
 1. Close **OBS Studio**.
-2. Download and extract the installer zip matching your OBS version.
-3. Run the `.exe` installer and follow the prompts.
-4. Reopen **OBS Studio**. A **Geseki Bridge** menu will appear in the top menu bar.
+2. Run `geseki-bridge-<version>-windows-x64-Installer.exe` and follow the prompts. It automatically detects both **Installed OBS** and **Portable OBS** (OBS 31 to 33+).
+3. Reopen **OBS Studio**. A **Geseki Bridge** menu will appear in the top menu bar.
 
-**Manual install (Portable OBS):**
-1. Close **OBS Studio** and extract `geseki-bridge-<version>-windows-x64.zip`.
-2. Copy the folder matching your OBS version:
-   - **OBS 33+:** Copy `OBS 33/geseki-bridge` into `<OBS_DIR>/plugins/` (or `C:\ProgramData\obs-studio\plugins\` for installed OBS).
-   - **OBS 30 to 32:** Copy the contents of `OBS 30-32/` directly into your OBS installation folder.
+**Manual install (Portable or Custom OBS):**
+1. Close **OBS Studio**.
+2. Extract the ZIP matching your OBS version:
+   - **OBS 33+ (`obs33.zip`):** Extract directly into your portable OBS folder (or `C:\ProgramData\obs-studio\` for installed OBS) so `plugins\geseki-bridge\` is in place.
+   - **OBS 31 to 32 (`obs31-32.zip`):** Extract directly into your OBS installation folder so `obs-plugins\64bit\` and `data\obs-plugins\geseki-bridge\` merge cleanly.
 3. Reopen **OBS Studio**.
 
 ### Linux (`x86_64` and OBS Flatpak)
-- **OBS 33+ (`.deb`):** `geseki-bridge-<version>-x86_64-linux-gnu.deb`
-- **OBS 30 to 32 Legacy (`.deb`):** `geseki-bridge-<version>-x86_64-linux-gnu-legacy.deb`
+- **Universal `.deb` (Ubuntu / Debian):** `geseki-bridge-<version>-x86_64-linux-gnu.deb`
 - **Portable / Flatpak (`.tar.gz`):** `geseki-bridge-<version>-x86_64-linux-gnu.tar.gz`
 
 **Ubuntu / Debian:**
@@ -221,7 +247,7 @@ sudo dpkg -i geseki-bridge-<version>-x86_64-linux-gnu.deb
 
 ### Compatibility
 - Supports **Windows 10 / 11 (64-bit)** and **Linux x86_64** (Ubuntu, Debian, and OBS Flatpak).
-- Compatible with **OBS Studio 30, 31, 32, and 33+**.
+- Compatible with **OBS Studio 31, 32, and 33+**.
 - The Chatbot feature requires Google Chrome or Microsoft Edge installed locally (on Linux, `xvfb` is also required for background mode).
 
 ---
