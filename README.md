@@ -1,6 +1,6 @@
 # Geseki Bridge Plugin for OBS Studio
 
-The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget docks, Geseki OBS Theme live sync and installer, the Install Product manager with Polaroid Snapshot, isolated multi-OBS support, and a full OBS WebSocket v5 Vendor API. All in one lightweight plugin.
+The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget and product docks, Geseki OBS Theme live sync and installer, the Install Product manager with Polaroid Snapshot and Printer Job Done, in-app Send Feedback, a 1-day Pro trial option, isolated multi-OBS support, and a full OBS WebSocket v5 Vendor API. All in one lightweight plugin.
 
 Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and runs completely locally inside OBS Studio with no external bridge server to configure.
 
@@ -30,11 +30,12 @@ Geseki Bridge adds its own top-level menu in the OBS Studio menu bar. Every wind
 - **TikTok Connection.** Connect OBS directly to a TikTok LIVE room and configure the local bridge port.
 - **Settings.** Opens the unified settings window with a left sidebar covering Backup, Chatbot, Donation Integration, and System Point.
 - **Geseki OBS Theme.** Opens the Geseki OBS Theme showcase and built-in ZIP installer dialog.
-- **Install Product.** Opens the product manager with a built-in `.zip` pack installer and native OBS overlay products including Polaroid Snapshot (Pro).
+- **Install Product.** Opens the product manager with a built-in `.zip` pack installer and native OBS products including Polaroid Snapshot and Printer Job Done (Pro). Also available as a compact dock under **Docks > Geseki Products**.
 - **Help submenu:**
   - **Features:** Overview of every Free and Pro feature included in the plugin, your active local bridge endpoint, and quick-launch buttons.
-  - **WebSocket API:** Interactive reference for all 25 vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
+  - **WebSocket API:** Interactive reference for all 26 vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
   - **Check for Updates:** Checks GitHub Releases for newer plugin builds and shows release notes with a direct download link. Also runs automatically at OBS startup.
+  - **Send Feedback:** Report bugs, request features, or send suggestions directly from OBS with optional system info attached.
   - **About Me:** Creator profile, installed version, GitHub Releases link, official links, and project support links.
 
 ---
@@ -111,18 +112,26 @@ When a **Geseki OBS Theme** variant is active in OBS Studio, Geseki Bridge autom
 
 ## Install Product (Pro)
 
-Open **Geseki Bridge > Install Product** from the OBS menu bar to install and manage native OBS overlay products with zero manual scene wiring.
+Open **Geseki Bridge > Install Product** from the OBS menu bar, or dock it anytime via **Docks > Geseki Products** (with a compact product dropdown switcher), to install and manage native OBS products with zero manual scene wiring.
 
 ### Install from ZIP
 Drag and drop any compatible Sekisungkarak product `.zip` pack (or browse to select one) to inspect package metadata, choose a camera source if needed, and install directly into your current OBS scene collection.
 
 ### Polaroid Snapshot (Pro)
-A one-click native OBS Polaroid camera overlay that captures a live frame of your camera with countdown, flash, shutter SFX, and animated Polaroid card drop-in.
+A one-click native OBS camera snapshot overlay supporting **Classic Polaroid** and **Missing Poster** styles, complete with 3-2-1 countdown, flash, shutter SFX, and animated drop-in.
 
-- **Setup tab.** Checks required OBS plugins (`Move`, `Source Clone`, `Shaderfilter`), picks your camera source, opens the interactive **Camera Alignment Editor** for live framing and canvas crop, chooses **Auto / Vertical / Landscape** canvas layout, configures resting corner and hold duration, and filters **Target Scenes** with include/exclude scene picking.
-- **Customize tab.** Customizes the handwritten caption template (`{user}`, `{username}`, `{gift}`, `{amount}`), typography, Countdown (3-2-1), Camera Flash, Sound Effects, **SFX Audio Monitoring** (hear beep/shutter locally in OBS), and optional custom frame or audio assets.
+- **Setup tab.** Checks required OBS plugins (`Move`, `Source Clone`, `Freeze Filter`, plus optional `Stroke Glow Shadow`), picks your camera source, opens the interactive **Canvas Editor** for live framing and crop, chooses **Auto / Vertical / Landscape** canvas layout, configures resting corner and hold duration, and filters **Target Scenes** with include/exclude scene picking.
+- **Customize tab.** Switch between **Classic Polaroid** and **Missing Poster** styles (with separate caption/bottom text templates using `{user}`, `{username}`, `{gift}`, `{amount}`), customize typography, Countdown (3-2-1), Camera Flash, Sound Effects, **SFX Audio Monitoring** (hear beep/shutter locally in OBS), and optional custom frame or audio assets.
 - **Triggers tab.** Configures automatic viewer triggers for TikTok Gifts, Donations, Likes, Followers, Fan Club, Subscribers, Super Fan, and System Points with AND/OR condition matching and a clean trigger queue.
-- **Discord tab.** Optionally uploads every captured Polaroid snapshot as a clean PNG directly to a Discord channel via webhook with customizable message templates.
+- **Discord tab.** Optionally uploads every captured snapshot as a clean PNG directly to a Discord channel via webhook with customizable message templates.
+
+### Printer Job Done (Pro)
+Automatic thermal receipt printer and Discord PNG generator for TikTok LIVE events and Indonesian donations, with no extra OBS plugins required.
+
+- **Setup tab.** Auto-detects **58mm / 80mm ESC/POS** thermal printers (USB or Wi-Fi/LAN), regular **Windows printers**, or runs in **Discord-Only Mode** (no physical printer needed), complete with a live queue and test print controls.
+- **Receipt & Stamp tabs.** Live receipt preview supporting **Compact Mini** and **Society** styles, custom store header/footer, visible receipt sections, and customizable **Job Done** rubber stamps.
+- **Events tab.** Trigger prints automatically on TikTok LIVE events (Gifts, Follows, Likes, Shares, Subs, Super Fans) and supported donation platforms with minimum coin/amount thresholds.
+- **Discord tab.** Send stylized receipt PNGs straight to a Discord channel via webhook alongside or instead of physical printing.
 
 ---
 
@@ -159,7 +168,7 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 
 ## WebSocket API
 
-25 vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
+26 vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
 
 An interactive command reference with copy-ready snippets for **OBS Raw JSON** (`CallVendorRequest`), **Streamer.bot C#** (`CPH.ObsSendRaw`), and **SAMMI** is available inside OBS under **Geseki Bridge > Help > WebSocket API**.
 
@@ -175,9 +184,10 @@ An interactive command reference with copy-ready snippets for **OBS Raw JSON** (
 - `CheckForUpdates`. Opens the Check for Updates window and runs an immediate check.
 - `OpenFeatures`. Opens the Features overview window.
 - `OpenWebSocketApi`. Opens or raises the interactive WebSocket API reference window.
+- `OpenFeedback`. Opens or raises the Send Feedback window.
 - `OpenAbout`. Opens the About Me window.
 - `OpenObsTheme`. Opens or raises the Geseki OBS Theme showcase and ZIP installer window.
-- `OpenInstallProduct`. Opens or raises the Install Product dialog (Polaroid Snapshot and product ZIP packs).
+- `OpenInstallProduct`. Opens or raises the Install Product dialog (Polaroid Snapshot, Printer Job Done, and product ZIP packs).
 
 ### Controls
 - `ConnectTikTok`. Connects to TikTok LIVE using saved settings, or overrides them with optional `username`, `apiKey`, and `direct` (boolean) fields.
@@ -203,8 +213,9 @@ An interactive command reference with copy-ready snippets for **OBS Raw JSON** (
 - **Features.** Quick reference of Free and Pro capabilities, live local WebSocket endpoint, and shortcuts to TikTok Connection, Install Product, and Settings.
 - **WebSocket API.** Interactive command reference with copyable snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
 - **Check for Updates.** Runs silently on startup when a new release is available, or manually from `Geseki Bridge > Help > Check for Updates`.
+- **Send Feedback.** Report a bug, request a feature, or send suggestions straight from `Geseki Bridge > Help > Send Feedback`.
 - **About Me.** Version details, license info, and direct links to Sekisungkarak socials and support platforms.
-- **Geseki Bridge Pro License.** Lifetime per-PC license that unlocks Chatbot, Donation Integration, System Point, Install Product (Polaroid Snapshot & ZIP packs), and Pro overlay widgets across all OBS installations on the same machine. Available via **Lynk.id** (Indonesia: QRIS, E-Wallet, Bank Transfer) or **Patreon** (International: Card, PayPal).
+- **Geseki Bridge Pro License.** Includes a **1-Day Free Trial** (1 click inside the Pro License dialog, once per PC, with seamless upgrade to Lifetime anytime). Lifetime per-PC licenses unlock Chatbot, Donation Integration, System Point, Install Product (Polaroid Snapshot, Printer Job Done, and ZIP packs), and Pro overlay widgets across all OBS installations on the same machine. Available via **Lynk.id** (Indonesia: QRIS, E-Wallet, Bank Transfer) or **Patreon** (International: Card, PayPal).
 
 ---
 
