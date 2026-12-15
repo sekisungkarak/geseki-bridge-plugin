@@ -1,6 +1,6 @@
 # Geseki Bridge Plugin for OBS Studio
 
-The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget and product docks, Geseki OBS Theme live sync and installer, the Install Product manager with Polaroid Snapshot, Printer Job Done, and GTA VI Scene Collection, in-app Send Feedback, a 1-day Pro trial option, isolated multi-OBS support, and a full OBS WebSocket v5 Vendor API. All in one lightweight plugin.
+The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget and product docks with a native 60fps Widget Canvas Editor, Geseki OBS Theme live sync and installer (6 curated themes), the Install Product manager with Screenshot to OBS (Free), Polaroid Snapshot, Printer Job Done, GTA VI Scene Collection, and Meme Ban Animation, quick in-app Feedback and OBS crash reporting, a 1-day Pro trial option, isolated multi-OBS support, and a streamlined 25-command OBS WebSocket v5 Vendor API. All in one lightweight plugin.
 
 Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and runs completely locally inside OBS Studio with no external bridge server to configure.
 
@@ -12,7 +12,7 @@ Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and run
 2. [TikTok Connection and Multi-OBS Bridge](#tiktok-connection-and-multi-obs-bridge)
 3. [Geseki Bridge Settings](#geseki-bridge-settings)
 4. [Geseki OBS Theme](#geseki-obs-theme)
-5. [Install Product (Pro)](#install-product-pro)
+5. [Install Product](#install-product)
 6. [Geseki Widget Docks](#geseki-widget-docks)
 7. [Now Playing (SMTC and MPRIS)](#now-playing-smtc-and-mpris)
 8. [Backup and Restore](#backup-and-restore)
@@ -30,12 +30,12 @@ Geseki Bridge adds its own top-level menu in the OBS Studio menu bar. Every wind
 - **TikTok Connection.** Connect OBS directly to a TikTok LIVE room and configure the local bridge port.
 - **Settings.** Opens the unified settings window with a left sidebar covering Backup, Chatbot, Donation Integration, and System Point.
 - **Geseki OBS Theme.** Opens the Geseki OBS Theme showcase and built-in ZIP installer dialog.
-- **Install Product.** Opens the product manager with a built-in `.zip` pack installer and native OBS products including Polaroid Snapshot, Printer Job Done, and GTA VI Scene Collection (Pro). Also available as a compact dock under **Docks > Geseki Products**.
+- **Install Product.** Opens the product manager with native OBS products including **Screenshot to OBS (Free)**, **Polaroid Snapshot (Pro)**, **Printer Job Done (Pro)**, **GTA VI Scene Collection (Pro)**, **Meme Ban Animation (Pro)**, and a built-in `.zip` pack installer. Also available as a compact dock under **Docks > Geseki Products**.
 - **Help submenu:**
   - **Features:** Overview of every Free and Pro feature included in the plugin, your active local bridge endpoint, and quick-launch buttons.
-  - **WebSocket API:** Interactive reference for all 36 vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
+  - **WebSocket API:** Interactive reference for all 25 core vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
   - **Check for Updates:** Checks GitHub Releases for newer plugin builds and shows release notes with a direct download link. Also runs automatically at OBS startup.
-  - **Send Feedback:** Report bugs, request features, or send suggestions directly from OBS with optional system info attached.
+  - **Send Feedback:** Report bugs, submit OBS crash reports (with automatic latest crash/log file attachment), attach or paste up to 2 screenshots, or share feature ideas directly from OBS. Also accessible via quick feedback buttons in dialog headers and docks.
   - **About Me:** Creator profile, installed version, GitHub Releases link, official links, and project support links.
 
 ---
@@ -96,26 +96,32 @@ Geseki Bridge includes a dedicated **Geseki OBS Theme** showcase, built-in ZIP i
 ### Showcase and Built-in ZIP Installer
 Open **Geseki Bridge > Geseki OBS Theme** from the OBS menu bar to preview and install the theme without any external extraction tool:
 
-- **Three curated variants.** Preview **Obsidian** (Warm Obsidian and Brushed Gold), **Midnight** (Deep Indigo and Rose Pink), and **Slate** (Dark Charcoal and Electric Blue) side by side.
+- **Six curated variants.** Preview **Obsidian** (Warm Obsidian and Brushed Gold), **Midnight** (Deep Indigo and Rose Pink), **Slate** (Dark Charcoal and Electric Blue), **Cyber Acid** (Deep Violet and Acid Lime), **Leonida Sunset** (Sunset Coral and Warm Gold), and **Dual Neon** (Hot Magenta and Electric Mint) side by side.
 - **Drag-and-drop ZIP install.** Select your downloaded theme `.zip` via the file picker or drop it directly onto the dialog window.
 - **Automatic OBS themes detection.** Automatically finds your OBS `themes/` directory on Windows (Standard and Portable) and Linux (Native and OBS Flatpak), auto-selects the theme on restart, and includes one-click uninstall.
 - **Official links.** Direct shortcuts to get **Geseki OBS Theme** on [**Lynk.id**](https://lynk.id/rizkiasnawi/mmjzlreexgk2) or [**Patreon**](https://www.patreon.com/c/sekisungkarak).
 
 ### Live Theme Synchronization
-When a **Geseki OBS Theme** variant is active in OBS Studio, Geseki Bridge automatically syncs its palette and accent colors in real time across:
+When a **Geseki OBS Theme** variant is active in OBS Studio, Geseki Bridge automatically syncs its palette, accent colors, and dual-neon gradient scrollbars in real time across:
 
-- Every Geseki Bridge dialog and native window titlebar on Windows (DWM).
+- Every Geseki Bridge dialog, Products dock, and native window titlebar on Windows (DWM).
 - Embedded CEF widget dock borders, `obs-multi-rtmp` dock borders, and tabified dock corners.
 - The local `/sessions` page, the `GET /theme` HTTP endpoint, and WebSocket `theme` events so connected Sekisungkarak widgets match your OBS theme automatically.
 
 ---
 
-## Install Product (Pro)
+## Install Product
 
 Open **Geseki Bridge > Install Product** from the OBS menu bar, or dock it anytime via **Docks > Geseki Products** (with a compact product dropdown switcher), to install and manage native OBS products with zero manual scene wiring.
 
-### Install from ZIP
+### Install from ZIP (Pro)
 Drag and drop any compatible Sekisungkarak product `.zip` pack (or browse to select one) to inspect package metadata, choose a camera source if needed, and install directly into your current OBS scene collection.
+
+### Screenshot to OBS (Free)
+Auto-capture screenshots straight into your active OBS scene with zero external scripts or plugins required.
+
+- **Capture & Active tab.** Automatically detects **Windows Snipping Tool**, **Greenshot**, **ShareX**, **Lightshot**, **Flameshot**, **PicPick**, and PrintScreen with clipboard + watched-folder anti-duplicate sync, per-app exclude checkboxes, custom folder watching, manual image file add, and live active screenshot list with one-click **Paste Clipboard**, **Delete in Current Scene**, and **Delete All** controls.
+- **Layout & Style tab.** Choose **Single** (replace) or **Multiple** (2 to 10 simultaneous screenshots) with **Cascade**, **Auto-Grid**, or anchored placements, adaptive 16:9 / 9:16 sizing, optional native GPU rounded frame, border, soft drop shadow, and pop-in animation, optional auto-hide timer, and built-in **OBS Hotkeys** (`Toggle Auto-Capture`, `Paste Clipboard`, `Delete in Current Scene`, `Delete All`).
 
 ### Polaroid Snapshot (Pro)
 A one-click native OBS camera snapshot overlay supporting **Classic Polaroid**, **Missing Poster**, and **GTA VI - Vice City Neon** (unlocked with GTA VI Scene Collection) styles, complete with 3-2-1 countdown, flash, shutter SFX, built-in native GPU drop shadow, and animated drop-in.
@@ -141,6 +147,13 @@ A one-click native 5-scene OBS collection (`GTA VI - Starting Soon`, `GTA VI - B
 - **Intermission tab.** Choose between **Miami Horizon (Sun & Palms)** and **Hex Mosaic (Camera)** backdrops, customize unified **Text & Typography** (`All Text`, `Title`, `Brand`, `Countdown`) with bundled Pricedown and display fonts, and set Starting Soon / Ending countdown timers with automatic scene switching.
 - **Overlays tab.** Toggle pre-wired Sekisungkarak widgets (**Dynamic Island Alert**, **Multi Goals Card**, **Live Q&A**, **Tower Chat**, **Advanced Follower Goals**, and **GTA VI Polaroid Snapshot** integration) and mount **Custom Scene Overlays** (glass bars, title text, brand, backdrop, webcam, and widgets) onto any non-GTA VI OBS scene.
 
+### Meme Ban Animation (Pro)
+Animated meme Ban and Mute overlays for TikTok LIVE inside OBS Studio with 6 meme clips cached locally on demand, avatar head-tracking, custom **BANNED** stamp and **MUTED** caution tape, Quick Ban/Mute controls, and TikTok LIVE moderation chat commands.
+
+- **Setup tab.** Installs a locked top-layer Browser Source (`http://127.0.0.1:<port>/meme-ban`) across all or selected **Target Scenes** (include/exclude scene picker) and automatically caches the 6 meme clips locally for instant zero-buffering playback. Includes a **Quick Ban / Mute** card to moderate a `@username` directly with live TikTok moderation feedback.
+- **Triggers tab.** Configures automatic triggers on TikTok LIVE bans/mutes plus customizable `!ban` and `!mute` chat commands with default mute duration and moderator permission controls.
+- **Style tab.** Picks default or random Ban/Mute clip presets (`Sparta`, `Bushes`, `Fountain`, `Dumbledore`, `Snape`, `Gatsby`), tunes overlay scale, audio volume, custom stamp titles/colors, and runs isolated **Quick Audition** test previews without saving draft edits.
+
 ---
 
 ## Geseki Widget Docks
@@ -148,6 +161,7 @@ A one-click native 5-scene OBS collection (`GTA VI - Starting Soon`, `GTA VI - B
 A single built-in OBS dock (**Geseki Widget Docks**) to open, switch, and configure Sekisungkarak overlay widgets directly inside OBS Studio.
 
 - **Live widget switcher.** Switch between Dynamic Island Alert, Live Q&A, Tower Chat, Multi Goals Card, Advanced Follower Goals, and other widgets without cluttering OBS with multiple custom browser docks.
+- **Widget Canvas Editor.** Click **Interact** from the widget dashboard to open a native 60fps Qt Canvas Editor (`POST /ui/widget-canvas`) for dragging, scaling, cropping, and aligning overlay layouts live with OBS Browser Sources and widget WebSocket adapters, with full Cancel rollback.
 - **Automatic bridge injection.** Passes the active instance's local bridge port and OBS WebSocket parameters automatically so widgets connect out of the box even across multiple OBS instances.
 - **Automatic Pro unlock.** Activating a Geseki Bridge Pro License automatically unlocks Pro widgets across the dock.
 
@@ -176,54 +190,49 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 
 ## WebSocket API
 
-36 vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
+25 core vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
 
 An interactive command reference with copy-ready snippets for **OBS Raw JSON** (`CallVendorRequest`), **Streamer.bot C#** (`CPH.ObsSendRaw`), and **SAMMI** is available inside OBS under **Geseki Bridge > Help > WebSocket API**.
 
-### Dialogs
+### Dialogs (4)
 - `OpenTikTokConnection`. Opens or raises the TikTok Connection window.
 - `OpenSettings`. Opens or raises the unified Settings window. Optional fields: `page` (`"backup"`, `"chatbot"`, `"donation"`, `"points"`) and `tab` (integer sub-tab index, e.g. `0` for Chatbot Live Console or `1` for Commands).
-- `OpenBackup`. Opens Settings directly on the Backup page.
-- `OpenChatbot`. Opens Settings directly on Chatbot > Live Console.
-- `OpenChatbotCommands`. Opens Settings directly on Chatbot > Commands.
-- `OpenDonation`. Opens Settings directly on Donation Integration.
-- `OpenPoints`. Opens Settings directly on System Point.
-- `OpenProLicense`. Opens or raises the Geseki Bridge Pro License dialog.
-- `CheckForUpdates`. Opens the Check for Updates window and runs an immediate check.
-- `OpenFeatures`. Opens the Features overview window.
-- `OpenWebSocketApi`. Opens or raises the interactive WebSocket API reference window.
-- `OpenFeedback`. Opens or raises the Send Feedback window.
-- `OpenAbout`. Opens the About Me window.
+- `OpenInstallProduct`. Opens or raises the Install Product dialog, optionally jumping straight to a specific product tab via `product` (`"polaroid"`, `"printer"`, `"gtavi"`, `"memeban"`, `"screenshot"`, `"zip"`).
 - `OpenObsTheme`. Opens or raises the Geseki OBS Theme showcase and ZIP installer window.
-- `OpenInstallProduct`. Opens or raises the Install Product dialog (Polaroid Snapshot, Printer Job Done, GTA VI Scene Collection, and product ZIP packs).
 
-### Controls
+### Controls (3)
 - `ConnectTikTok`. Connects to TikTok LIVE using saved settings, or overrides them with optional `username`, `apiKey`, and `direct` (boolean) fields.
 - `DisconnectTikTok`. Disconnects the active TikTok LIVE room session.
-- `SetChatbotEnabled`. Enables or disables the Chatbot globally. Requires boolean `enabled`.
-- `ToggleChatbot`. Toggles the current Chatbot enabled state and returns the new `enabled` boolean.
+- `ToggleChatbot`. Toggles the TikTok Chatbot globally, or sets it explicitly when optional boolean `enabled` is provided.
 
-### Products (Polaroid Snapshot and ZIP Packs Pro)
+### Products - Screenshot to OBS (4, Free)
+- `PasteScreenshotClipboard`. Pastes the current clipboard image immediately as a Screenshot to OBS source in the active OBS scene.
+- `DeleteScreenshotsInCurrentScene`. Removes all Screenshot to OBS sources from the currently active OBS scene.
+- `DeleteAllScreenshots`. Removes all Screenshot to OBS sources across every OBS scene and clears the local captures cache.
+- `ToggleScreenshotAutoCapture`. Toggles Screenshot to OBS auto-capture ON/OFF, or sets it explicitly when optional boolean `enabled` is provided.
+
+### Products - Printer Job Done (4, Pro)
+- `TogglePrinterEnabled`. Toggles Printer Job Done live auto-print ON/OFF, or sets it explicitly when optional boolean `enabled` is provided.
+- `TogglePrinterPause`. Pauses or resumes the Printer Job Done print queue, or sets it explicitly when optional boolean `paused` is provided.
+- `ReprintLastJob`. Reprints the most recently recorded receipt job from the current session.
+- `ClearPrinterQueue`. Clears all pending jobs in the Printer Job Done queue.
+
+### Products - Polaroid Snapshot (3, Pro)
 - `TriggerPolaroid`. Triggers the Polaroid Snapshot overlay immediately with optional viewer caption placeholders (`user`, `username`, `gift`, `amount`).
-- `GetPolaroidStatus`. Returns Polaroid Snapshot installation state, auto-trigger flag, target scene, and pending queue count.
-- `SetPolaroidAutoTrigger`. Enables or disables Polaroid Snapshot live auto-trigger conditions. Requires boolean `enabled`.
-- `TogglePolaroidAutoTrigger`. Toggles Polaroid Snapshot live auto-trigger and returns the new `enabled` boolean.
+- `TogglePolaroidAutoTrigger`. Toggles Polaroid Snapshot live auto-trigger ON/OFF, or sets it explicitly when optional boolean `enabled` is provided.
 - `ResetPolaroid`. Resets the Polaroid animation queue and overlay state. Pass `resetConfig: true` to also reset settings to defaults.
-- `InstallProductZip`. Installs a compatible Sekisungkarak product `.zip` pack into the current OBS scene collection. Requires `zipPath` and accepts an optional `cameraSource`.
 
-### Products (GTA VI Scene Collection Pro)
-- `GetGtaViStatus`. Returns GTA VI Scene Collection installation state, orientation, active palette, backdrop, glass bars, titles, countdowns, transition, widget toggles, and custom scene overlays count.
-- `InstallGtaVi`. Installs or updates the 5-scene GTA VI Scene Collection with optional setup, orientation (`auto`, `16x9`, `9x16`), palette, backdrop, glass bars, title, countdown, and Polaroid overrides.
+### Products - Meme Ban Animation (2, Pro)
+- `TriggerMemeBan`. Triggers a Meme Ban or Mute animation immediately in the active OBS scene with optional `action` (`"ban"` or `"mute"`), `preset`, and `username`.
+- `ClearMemeBanQueue`. Clears any queued Meme Ban / Mute animations on the overlay.
+
+### Products - GTA VI Scene Collection (3, Pro)
 - `SwitchGtaViScene`. Switches OBS Program to one of the 5 GTA VI scenes (`starting`, `chatting`, `gameplay`, `brb`, `ending`) using the configured GPU Hex Dissolve transition.
 - `SkipGtaViCountdown`. Skips the active Starting Soon or Ending countdown and transitions immediately to the configured target scene (optional `scene` and `targetScene` overrides).
 - `SetGtaViTheme`. Updates the GTA VI color palette, custom dual-neon colors, Frosted Glass Bars, or Intermission backdrop live across all scenes and mounted widgets.
-- `SetGtaViTransition`. Updates GPU Hex Dissolve transition settings (`configureDissolveTransition`, `durationMs`, `dissolveSpeedPct`, `dissolveSweepMode`) live.
-- `SetGtaViTitles`. Updates brand name, scene titles, and Starting Soon / Ending countdown timers or auto-switch targets live.
-- `SetGtaViWidget`. Toggles mounted GTA VI widgets (`dynamicIsland`, `multiGoals`, `goalsOnStarting`, `goalsOnBrb`, `goalsOnEnding`, `liveQa`, `towerChat`, `followerGoalBar`, `includePolaroid`) live.
-- `ResetGtaVi`. Re-syncs GTA VI widget presets to the active theme (`mode: "widget_presets"`, default) or resets all GTA VI settings to defaults (`mode: "config"`).
 
-### Status and Backup
-- `GetStatus`. Returns `version`, `port`, `configuredPort`, `tiktokState`, `tiktokUsername`, `sidecarRunning`, `chatbotEnabled`, `proLicensed`, `polaroidInstalled`, `polaroidTriggerEnabled`, and `gtaviInstalled`.
+### Status and Backup (2)
+- `GetStatus`. Returns `version`, `port`, `configuredPort`, `tiktokState`, `tiktokUsername`, `sidecarRunning`, `chatbotEnabled`, `proLicensed`, `polaroidInstalled`, `polaroidTriggerEnabled`, `gtaviInstalled`, `memeBanInstalled`, `printerEnabled`, `printerPaused`, `printerPendingJobs`, `screenshotAutoCaptureEnabled`, and `screenshotActiveCount`.
 - `BackupNow`. Creates a manual backup snapshot immediately and returns `name` and `dir`.
 
 ---
@@ -233,9 +242,9 @@ An interactive command reference with copy-ready snippets for **OBS Raw JSON** (
 - **Features.** Quick reference of Free and Pro capabilities, live local WebSocket endpoint, and shortcuts to TikTok Connection, Install Product, and Settings.
 - **WebSocket API.** Interactive command reference with copyable snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
 - **Check for Updates.** Runs silently on startup when a new release is available, or manually from `Geseki Bridge > Help > Check for Updates`.
-- **Send Feedback.** Report a bug, request a feature, or send suggestions straight from `Geseki Bridge > Help > Send Feedback`.
+- **Send Feedback.** Report a bug, submit an OBS crash report (with one-click Latest Crash Log or Latest OBS Log attachment), upload or paste screenshots (up to 2 images), or share feature ideas from `Geseki Bridge > Help > Send Feedback` or the quick feedback button in dialog headers and docks.
 - **About Me.** Version details, license info, and direct links to Sekisungkarak socials and support platforms.
-- **Geseki Bridge Pro License.** Includes a **1-Day Free Trial** (1 click inside the Pro License dialog, once per PC, with seamless upgrade to Lifetime anytime; if a trial expires without upgrading, Pro product overlays are safely cleaned up automatically while preserving user configs). Lifetime per-PC licenses unlock Chatbot, Donation Integration, System Point, Install Product (Polaroid Snapshot, Printer Job Done, GTA VI Scene Collection, and ZIP packs), and Pro overlay widgets across all OBS installations on the same machine. Available via **Lynk.id** (Indonesia: QRIS, E-Wallet, Bank Transfer) or **Patreon** (International: Card, PayPal).
+- **Geseki Bridge Pro License.** Includes a **1-Day Free Trial** (1 click inside the Pro License dialog, once per PC, with seamless upgrade to Lifetime anytime; if a trial expires without upgrading, Pro product overlays are safely cleaned up automatically while preserving user configs). Lifetime per-PC licenses unlock Chatbot, Donation Integration, System Point, Pro Install Products (Polaroid Snapshot, Printer Job Done, GTA VI Scene Collection, Meme Ban Animation, and ZIP packs), and Pro overlay widgets across all OBS installations on the same machine (**Screenshot to OBS** is always Free). Available via **Lynk.id** (Indonesia: QRIS, E-Wallet, Bank Transfer) or **Patreon** (International: Card, PayPal).
 
 ---
 
