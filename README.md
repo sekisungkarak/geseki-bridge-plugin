@@ -1,6 +1,6 @@
 # Geseki Bridge Plugin for OBS Studio
 
-The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget and product docks with a native 60fps Widget Canvas Editor, Geseki OBS Theme live sync and installer (6 curated themes), the Install Product manager with Screenshot to OBS (Free), Polaroid Snapshot, Printer Job Done, GTA VI Scene Collection, and Meme Ban Animation, quick in-app Feedback and OBS crash reporting, a 1-day Pro trial option, isolated multi-OBS support, and a streamlined 25-command OBS WebSocket v5 Vendor API. All in one lightweight plugin.
+The local OBS Studio bridge for TikTok LIVE streams and interactive overlays. Real-time TikTok LIVE events, native Now Playing (Windows SMTC and Linux MPRIS), Indonesian donation webhooks, a stealth background Chatbot, a viewer System Point loyalty engine, automatic OBS backups, built-in widget and product docks with a native 60fps Widget Canvas Editor, Geseki OBS Theme live sync and installer (6 curated themes), the Install Product manager with Screenshot to OBS (Free), Polaroid Snapshot, Printer Job Done, GTA VI Scene Collection, and Meme Ban Animation, quick in-app Feedback and OBS crash reporting, a 1-day Pro trial option, isolated multi-OBS support, and a streamlined 27-command OBS WebSocket v5 Vendor API. All in one lightweight plugin.
 
 Built for [Sekisungkarak](https://sekisungkarak.web.id) overlay widgets, and runs completely locally inside OBS Studio with no external bridge server to configure.
 
@@ -33,7 +33,7 @@ Geseki Bridge adds its own top-level menu in the OBS Studio menu bar. Every wind
 - **Install Product.** Opens the product manager with native OBS products including **Screenshot to OBS (Free)**, **Polaroid Snapshot (Pro)**, **Printer Job Done (Pro)**, **GTA VI Scene Collection (Pro)**, **Meme Ban Animation (Pro)**, and a built-in `.zip` pack installer. Also available as a compact dock under **Docks > Geseki Products**.
 - **Help submenu:**
   - **Features:** Overview of every Free and Pro feature included in the plugin, your active local bridge endpoint, and quick-launch buttons.
-  - **WebSocket API:** Interactive reference for all 25 core vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
+  - **WebSocket API:** Interactive reference for all 27 core vendor commands with copy-ready snippets for OBS Raw JSON (`CallVendorRequest`), Streamer.bot C#, and SAMMI.
   - **Check for Updates:** Checks GitHub Releases for newer plugin builds and shows release notes with a direct download link. Also runs automatically at OBS startup.
   - **Send Feedback:** Report bugs, submit OBS crash reports (with automatic latest crash/log file attachment), attach or paste up to 2 screenshots, or share feature ideas directly from OBS. Also accessible via quick feedback buttons in dialog headers and docks.
   - **About Me:** Creator profile, installed version, GitHub Releases link, official links, and project support links.
@@ -148,11 +148,11 @@ A one-click native 5-scene OBS collection (`GTA VI - Starting Soon`, `GTA VI - B
 - **Overlays tab.** Toggle pre-wired Sekisungkarak widgets (**Dynamic Island Alert**, **Multi Goals Card**, **Live Q&A**, **Tower Chat**, **Advanced Follower Goals**, and **GTA VI Polaroid Snapshot** integration) and mount **Custom Scene Overlays** (glass bars, title text, brand, backdrop, webcam, and widgets) onto any non-GTA VI OBS scene.
 
 ### Meme Ban Animation (Pro)
-Animated meme Ban and Mute overlays for TikTok LIVE inside OBS Studio with 6 meme clips cached locally on demand, avatar head-tracking, custom **BANNED** stamp and **MUTED** caution tape, Quick Ban/Mute controls, and TikTok LIVE moderation chat commands.
+Animated meme Ban, Mute, and **Thanos Snap (50% Batch)** overlays for TikTok LIVE inside OBS Studio with 7 meme clips cached locally on demand, avatar head-tracking, custom **BANNED** stamp and **MUTED** caution tape, live-synced Quick Moderation (`Mute`, `Ban`, `Unmute`, `Unban`), chat moderation commands, and TikTok Gift triggers.
 
-- **Setup tab.** Installs a locked top-layer Browser Source (`http://127.0.0.1:<port>/meme-ban`) across all or selected **Target Scenes** (include/exclude scene picker) and automatically caches the 6 meme clips locally for instant zero-buffering playback. Includes a **Quick Ban / Mute** card to moderate a `@username` directly with live TikTok moderation feedback.
-- **Triggers tab.** Configures automatic triggers on TikTok LIVE bans/mutes plus customizable `!ban` and `!mute` chat commands with default mute duration and moderator permission controls.
-- **Style tab.** Picks default or random Ban/Mute clip presets (`Sparta`, `Bushes`, `Fountain`, `Dumbledore`, `Snape`, `Gatsby`), tunes overlay scale, audio volume, custom stamp titles/colors, and runs isolated **Quick Audition** test previews without saving draft edits.
+- **Setup tab.** Installs a locked top-layer Browser Source (`http://127.0.0.1:<port>/meme-ban`) across all or selected **Target Scenes** (include/exclude scene picker) and automatically caches meme clips locally for zero-buffering playback. Includes **Quick Moderation** (1-click `Mute`, `Ban`, and live-synced `Unmute` / `Unban` for any `@username`) and **Thanos Snap (50% Batch)** controls (`Thanos Snap (50%)` with confirmation dialog, 1-click `Reverse Snap`, `Cancel`, `Preview`, plus configurable Mute/Ban mode, 1 to 9 Blip hero scenes, victim cap, cooldown, Auto-Unban delay, and built-in Host/Mod/Bot/Gift-sender immunity).
+- **Triggers tab.** Configures automatic triggers on TikTok LIVE bans and mutes, customizable `!ban` and `!mute` chat commands with default mute duration and moderator controls, plus **Thanos Snap Triggers** (`!thanos`, `!thanos ban`, `!thanos mute`, `!thanos reverse`, `!thanos cancel`, and a searchable **TikTok Gift Trigger** picker).
+- **Style tab.** Tunes overlay scale, anchor position, enter/exit transitions, audio volume, custom stamp and caution tape text/colors, and runs isolated **Quick Audition** clip previews (`Sparta`, `Bushes`, `Fountain`, `Dumbledore`, `Snape`, `Gatsby`) without saving draft edits.
 
 ---
 
@@ -190,7 +190,7 @@ Keep your OBS configuration and widget settings safe without bloating backup arc
 
 ## WebSocket API
 
-25 core vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, Streamer.bot, Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
+27 core vendor commands registered under the `geseki-bridge` obs-websocket v5 vendor namespace. Call them from StreamUP toolbar buttons, SAMMI, [Streamer.bot](https://github.com/sekisungkarak/geseki-bridge-streamerbot), Touch Portal, Stream Deck, or any obs-websocket v5 client using `CallVendorRequest` (`vendorName: "geseki-bridge"`).
 
 An interactive command reference with copy-ready snippets for **OBS Raw JSON** (`CallVendorRequest`), **Streamer.bot C#** (`CPH.ObsSendRaw`), and **SAMMI** is available inside OBS under **Geseki Bridge > Help > WebSocket API**.
 
@@ -222,9 +222,11 @@ An interactive command reference with copy-ready snippets for **OBS Raw JSON** (
 - `TogglePolaroidAutoTrigger`. Toggles Polaroid Snapshot live auto-trigger ON/OFF, or sets it explicitly when optional boolean `enabled` is provided.
 - `ResetPolaroid`. Resets the Polaroid animation queue and overlay state. Pass `resetConfig: true` to also reset settings to defaults.
 
-### Products - Meme Ban Animation (2, Pro)
+### Products - Meme Ban Animation (4, Pro)
 - `TriggerMemeBan`. Triggers a Meme Ban or Mute animation immediately in the active OBS scene with optional `action` (`"ban"` or `"mute"`), `preset`, and `username`.
 - `ClearMemeBanQueue`. Clears any queued Meme Ban / Mute animations on the overlay.
+- `TriggerThanosSnap`. Runs a 50% active-viewer Thanos Snap batch with optional `action` (`"mute"` or `"ban"`), `duration`, `maxVictims`, `maxBlipChars`, `autoUnban`, `autoUnbanSec`, or `testOnly: true` for OBS preview only.
+- `ReverseThanosSnap`. Unbans or unmutes all viewers affected by the last Thanos Snap batch.
 
 ### Products - GTA VI Scene Collection (3, Pro)
 - `SwitchGtaViScene`. Switches OBS Program to one of the 5 GTA VI scenes (`starting`, `chatting`, `gameplay`, `brb`, `ending`) using the configured GPU Hex Dissolve transition.
